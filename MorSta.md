@@ -1,4 +1,3 @@
-Tree based question
 Write a Program in Java, You have an Employee class | 
 class Employee{ 
 String name; 
@@ -11,7 +10,9 @@ e2 and e3 reports to e1,
 e4 and e5 reports to e2, 
 e6 reports to e3. 
 Then by giving e1 as input, output should be e2, e3, e4, e5 and e6.
-====================================================
+
+
+
 google's multimap which can associate a single key with multiple values using linked list unlike java's Map interface which replaces the value with the new value
 
 A Graph with typed vertex 
