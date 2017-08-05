@@ -282,22 +282,15 @@ https://dzone.com/articles/what-are-reentrant-locks
 ####### Java Enums #######
 
 
-	Java 6													|				Java 7
-	Java 6													|	Binary Literals (0B or 0b)
-	Java 6													|	String in Switch
-	Java 6													|	Multi Catch Exception in a Single Catch; these are separated by |
-	Java 6													|	try-with-resources statement ensures that each resource is closed at the end of the statement execution
-	Java 6													|	Type Inference
-	Java 6													|
-	
-	
-	
-	Java 7													|				Java 8
-	Java 7													|	Lambda Expression (argument list -> function)
-	Java 7													|
-	Java 7													|
-	Java 7													|	        
-	
+					Java 7
+	Binary Literals (0B or 0b)
+	String in Switch
+	Multi Catch Exception in a Single Catch; these are separated by |
+	try-with-resources statement ensures that each resource is closed at the end of the statement execution
+	Type Inference
+
+				Java 8
+	Lambda Expression (argument list -> function)	
 ######## Polymorphism #############
 - Any java object that passes more than 1 Is-A test are polymorphic.
 - Other than objects of tyoe Object, all Java objects are polymorphic in that they pass the IS-A test for their own type
