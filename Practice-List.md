@@ -1,6 +1,3 @@
-============================================================
-Java Basic Programmes
-============================================================
 1 Fibonacci series with and without recursion
 2 prime number, sum of first 1000 prime numbers, Armstrong number (a number that is the sum of its own digits each raised to the power of the number of digits)
 3 Palindrome number and string
