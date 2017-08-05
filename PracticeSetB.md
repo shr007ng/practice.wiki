@@ -452,3 +452,453 @@ public class ciSolution {
     }
 
 }
+
+
+public class Conversion1 {
+
+    public static void main(String[] args) {
+        Integer iBig = new Integer(11);
+        int i = iBig.intValue();
+        System.out.println(iBig);
+        System.out.println(i);
+        String s = iBig.toString();
+        System.out.println(s);
+        
+        String s1 = "20";
+        int i1 = Integer.parseInt(s1);
+        System.out.println(i1);
+        
+        //ArrayList to array
+        ArrayList<String> aList = new ArrayList<String>();
+        aList.add("test");
+        aList.add("west");
+        aList.add("rest");
+        
+        //list to array
+        Object [] sArray= aList.toArray();
+                
+        //iterator
+        Iterator it = aList.iterator();
+        while (it.hasNext()) {
+            Object object = (Object) it.next();
+            System.out.println(object.toString());
+        }
+        
+        //array to List
+        Integer[] values = { 1, 3, 7 }; 
+        List<Integer> list = Arrays.asList(values); 
+        
+        //array to set
+        Set<Integer> mySet = new HashSet<Integer>(Arrays.asList(values)); 
+        
+        //list to set
+        
+        
+    }
+}
+
+
+public class DateParser {
+
+    public static void main(String[] args) {
+       //Fri Jul 07 12:31:00 IST 2017
+        //Fri Jul 07 12:31:00 IST 2017
+        
+        SimpleDateFormat formatter = new SimpleDateFormat("EEE MMM dd HH:mm:ss Z yyyy");
+        SimpleDateFormat formatter2 = new SimpleDateFormat("YYYY-MM-dd HH:mm:ss");
+        String dateInString = "Fri Jul 07 12:31:00 IST 2017";
+        
+        try {
+            Date date = formatter.parse(dateInString);
+            Date date2 = formatter2.parse(formatter2.format(date));
+            Date date3 = new SimpleDateFormat("EEE MMM dd HH:mm:ss Z yyyy").parse(dateInString);
+            Date d=new Date();
+            SimpleDateFormat formatter3 = new SimpleDateFormat("yyyyMMddHHmmss");
+            System.out.println(formatter3.format(d));
+            
+            //System.out.println(date);
+            //System.out.println(formatter.format(date));
+            //System.out.println(date2);
+            System.out.println(date3);
+            //System.out.println(getFormattedDateForFileWrite(date));
+            System.out.println(getFormattedDateForFileWrite(date3));
+        } catch (ParseException e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+    }
+
+    public static String getFormattedDateForFileWrite(Date date){
+        String dateStr = "";
+        if(date != null) {
+            SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");
+            dateStr = format.format(date);
+        }
+        return dateStr;
+    } 
+}
+
+
+public class DeleteOldFiles {
+     public static void main(String[] args) throws ParseException {
+        Date thresholdDate = getThreshold();
+        File file = new File("");
+        if (file.isDirectory()) {
+            System.out.println("File is a directory  ");
+            Iterator<File> filesToDelete = FileUtils.iterateFiles(file, new AgeFileFilter(thresholdDate), null);
+            while (filesToDelete.hasNext()) {
+                File aFile = filesToDelete.next();
+                System.out.println("Deleting fileeeeeeeeeeeeeeeee : " + aFile);
+                aFile.delete();
+            }
+        } else {
+            System.out.println("File is not a directory  ");
+        }
+    }
+
+    public static String getFormattedDateForFileWrite(Date date){
+        String dateStr = "";
+        if(date != null) {
+            SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy");
+            dateStr = format.format(date);
+        }
+        return dateStr;
+    } 
+    
+    public static Date getThreshold() throws ParseException{
+        String input = getFormattedDateForFileWrite(new Date());
+        System.out.println("Current Date : " + input);
+        SimpleDateFormat dateFormat = new SimpleDateFormat("ddMMyyyy");
+        Date myDate = dateFormat.parse(input);
+      
+        Calendar cal1 = Calendar.getInstance();
+        cal1.setTime(myDate);
+        cal1.add(Calendar.DAY_OF_MONTH, -7);
+        Date previousDate = cal1.getTime();
+        System.out.println("previousDate : " + previousDate);
+        return previousDate;
+    }
+}
+
+
+public class FileRename {
+
+
+    public static void main(String[] args) {
+        String sourceDirectory = "";
+        
+        String fileReadySuffix = "ready";
+        String fileReadingSuffix = "reading";
+        String fileNamePrefix = "access_log_";
+
+        File srcFileDir = new File(sourceDirectory);
+        File[] srcFiles = srcFileDir.listFiles();
+
+        for (File file : srcFiles) {
+            if (file.getName().contains(fileReadySuffix)) {
+                String fileResource = file.getName();
+                if (fileResource.contains(fileNamePrefix) == true) {
+                    long lastModified = file.lastModified();
+                    Date lastModifiedDate = new Date(lastModified);
+
+                    String dateTimeStr = formatDate(lastModifiedDate);
+                    File newFile = new File(sourceDirectory+fileNamePrefix + dateTimeStr + "." + fileReadingSuffix);
+                    System.out.println("file Name" + file);
+                    System.out.println("newFile Name" + newFile);
+                    file.renameTo(newFile);
+                    // System.out.println("FileResource set in context inside PrerequisiteCheckTasklet : "
+                    // + file);
+                    System.out.println(file);
+
+                }
+            }
+        }
+
+
+    }
+
+    private static String formatDate(final Date date) {
+        SimpleDateFormat format = new SimpleDateFormat("yyyyMMddHHmmss");
+
+        return (format.format(date) + "");
+    }
+}
+
+
+/**
+ * <p>
+ * <b> FizzBuzz problem - Write a Java program that prints the numbers from 1
+ * to 50. But for multiples of three print "Fizz" instead of the number and for
+ * the multiples of five print "Buzz". For numbers which are multiples of both
+ * three and five print "FizzBuzz" Multiples of 5 - last digit is 0 or 5
+ * Muliples of 3 - sum of digits is divisible by 3 </b>
+ * </p>
+ */
+public class FizzBuzzProblem {
+
+    public void fizzBuzz(final int num) {
+        // int sum = digitSum(num);
+        // System.out.println("sum of digits is : " + sum);
+        if (num % 3 == 0 && (num % 10 == 5 || num % 10 == 0)) {
+            System.out.println(num + " FizzBuzz");
+        } else if (num % 3 == 0) {
+            System.out.println(num + " Fizz");
+        } else if (num % 10 == 5 || num % 10 == 0) {
+            System.out.println(num + " Buzz");
+        }
+
+    }
+
+    public int digitSum(int num) {
+        int sum = 0;
+        while (num % 10 != 0) {
+            sum = sum + num % 10;
+            num = num / 10;
+        }
+        return sum;
+    }
+
+    public static void main(final String[] args) {
+        FizzBuzzProblem fb = new FizzBuzzProblem();
+        for (int i = 1; i <= 50; i++) {
+            fb.fizzBuzz(i);
+        }
+    }
+}
+
+
+/**
+ * <p>
+ * <b> A palindromic number or numeral palindrome is a number that remains the
+ * same when its digits are reversed. Like 16461, for example, it is
+ * "symmetrical" </b>
+ * </p>
+ */
+public class Palindrome {
+
+    public long reverseNum(int num) {
+        long rev = 0;
+
+        while (num % 10 != 0) {
+            rev = rev * 10 + num % 10;
+            num = num / 10;
+        }
+
+        return rev;
+    }
+
+    public void isPalindromeNum(final int num) {
+        long rev = reverseNum(num);
+        System.out.println("Reverse of a number " + num + " is : " + rev);
+        if (rev == num) {
+            System.out.println("Is a Palindrome");
+        } else {
+            System.out.println("Not a Palindrome");
+        }
+    }
+
+    /*
+     * public String reverseStr(final String str) { int length = str.length();
+     * System.out.println("length : " + length); char temp[] = new
+     * char[length]; for (int i = 0; i < length; i++) { temp[i] =
+     * str.charAt(length - 1 - i); } return new String(temp); }
+     */
+
+    public String reverseStr(final String str) {
+        String rev = "";
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            rev = rev + str.charAt(length - 1 - i);
+        }
+        return rev;
+    }
+
+    public void isPalindromeStr(final String str) {
+        String rev = reverseStr(str);
+        System.out.println("Reverse of a string " + str + " is : " + rev);
+        if (str.equalsIgnoreCase(rev)) {
+            System.out.println("String is a Palindrome");
+        } else {
+            System.out.println("String is not a Palindrome");
+        }
+    }
+
+    public static void main(final String[] args) {
+        Palindrome p = new Palindrome();
+        p.isPalindromeNum(16461);
+        p.isPalindromeNum(1234);
+        p.isPalindromeStr("dad");
+        p.isPalindromeStr("radar");
+    }
+}
+
+
+/**
+ * <p>
+ * <b> A prime number is a number which is divisible by 1 and itself. Numbers
+ * like 2,3,5,7,11 are prime numbers </b>
+ * </p>
+ */
+public class primeNumber {
+
+    // checks given number is prime or non-prime
+    public void checkPrime(final int num) {
+        int count = 0;
+        for (int i = 1; i <= num; i++) {
+            if (num % i == 0) {
+                count++;
+            }
+        }
+        if (count == 2) {
+            System.out.println("Number : " + num + " is a prime number");
+        } else {
+            System.out.println("Number : " + num + " is not a prime number");
+        }
+    }
+
+    // Lists all prime numbers less than given number
+    public void listPrime(final int num) {
+        for (int i = 1; i <= num; i++) {
+            int count = 0;
+            for (int j = 1; j < i; j++) {
+                if (i % j == 0) {
+                    count++;
+                }
+            }
+            if (count == 1) {
+                System.out.print(i + ",");
+            }
+        }
+    }
+
+    // sum of all prime numbers within given number
+    public long sumPrime(final int num) {
+        long sum = 0;
+        for (int i = 1; i <= num; i++) {
+            int count = 0;
+            for (int j = 1; j < i; j++) {
+                if (i % j == 0) {
+                    count++;
+                }
+            }
+            if (count == 1) {
+                sum = sum + i;
+            }
+        }
+        return sum;
+    }
+
+    public long sumThousand() {
+        long sum = 0;
+        int count = 0, num = 2;
+        while (count < 1000) {
+            if (isPrime(num)) {
+                sum = sum + num;
+                count++;
+            }
+            num++;
+        }
+        return sum;
+    }
+
+    /*
+     * public boolean isPrime(final int num) { int count = 0; for (int i = 1; i
+     * <= num; i++) { if (num % i == 0) { count++; } } if (count == 2) { return
+     * true; } else { return false; } }
+     */
+
+    public boolean isPrime(final int num) {
+        for (int i = 2; i <= num / 2; i++) {
+            if (num % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(final String[] args) {
+        Scanner scan = new Scanner(System.in);
+        System.out.println("Enter a number to check : ");
+        int num = Integer.parseInt(scan.nextLine());
+        primeNumber pN = new primeNumber();
+        pN.checkPrime(num);
+        System.out.println();
+        pN.listPrime(num);
+        System.out.println();
+        System.out.println("Sum of prime numbers : " + pN.sumPrime(num));
+        System.out.println("Sum of first 1000 prime numbers " + pN.sumThousand());
+        scan.close();
+    }
+
+}
+
+
+public class QueryStringParser {
+
+
+    public static void main(String[] args) {
+        Map<String,String> queryParameters = Splitter.on("&").withKeyValueSeparator("=").split(queryString);
+        Set<String> keys = queryParameters.keySet();
+        for(String key : keys){
+            System.out.println("name "+ key + " value "+ queryParameters.get(key));
+        }
+    }
+
+}
+public class Swap {
+
+    public void Numwith3var(int num1, int num2) {
+        int temp = 0;
+        temp = num1;
+        num1 = num2;
+        num2 = temp;
+        System.out.println("Swapped numbers are : " + num1 + " " + num2);
+    }
+
+    public void Numwithout3var(int num1, int num2) {
+        num1 = num1 + num2;
+        num2 = num1 - num2;
+        num1 = num1 - num2;
+        System.out.println("Swapped numbers are : " + num1 + " " + num2);
+    }
+
+    public void strWith3var(String str1, String str2) {
+        String temp = str1;
+        str1 = str2;
+        str2 = temp;
+        System.out.println("Swapped strings are : " + str1 + " " + str2);
+    }
+
+    public void strWithout3var(String str1, String str2) {
+        str1 = str1.concat(str2);
+        str2 = str1.replaceFirst(str2, "");
+        str1 = str1.replace(str2, "");
+        System.out.println("Swapped strings are : " + str1 + " " + str2);
+    }
+
+    public static void main(final String[] args) {
+
+        Swap s = new Swap();
+        s.Numwith3var(3, 5);
+        s.Numwithout3var(5, 7);
+        s.strWith3var("abc", "pqr");
+        s.strWithout3var("pqr", "xyz");
+    }
+}
+
+
+public static void main(String[] args) {
+    
+      try{
+          throw new Exc1();
+      }catch(Exc0 e0){
+          System.out.println("Exc0 caught");
+      }catch(Exception e){
+          System.out.println("Exception caught");
+      }
+}  
+    
+}
+
+class Exc0 extends Exception{}
+class Exc1 extends Exc0{}
