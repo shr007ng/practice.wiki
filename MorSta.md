@@ -1,19 +1,4 @@
-JD - XMS Application
-Skills
-	- core java
-	- linux
-	- XML
-	- SQL
-Experience With
-	- JVM profiling and performance tuning
-	- DB2
-	- MQ
-	- JXB
-	- Familarity with web technologies
-
-
 Tree based question
-==========================
 Write a Program in Java, You have an Employee class | 
 class Employee{ 
 String name; 
