@@ -147,3 +147,38 @@ Difference between IS and AS?
 
 What is the purpose of Mviews? Outline the difference between refresh types? How to refresh the MView?
 
+
+
+begin
+FOR j IN
+(SELECT trim(regexp_substr('-5001,-5002,-5003,-5004,-5005,-5006,-5007,-5008,-5009,-5010', '[^,]+', 1, LEVEL)) v
+FROM dual
+ CONNECT BY LEVEL <= regexp_count('-5001,-5002,-5003,-5004,-5005,-5006,-5007,-5008,-5009,-5010', ',')+1
+)
+ LOOP
+    FOR i IN
+    (SELECT trim(regexp_substr('30,8,31,9,56,6,13,51,3,5,52,53,11,55,10', '[^,]+', 1, LEVEL)) l
+    FROM dual
+     CONNECT BY LEVEL <= regexp_count('30,8,31,9,56,6,13,51,3,5,52,53,11,55,10', ',')+1
+    )
+     LOOP
+    dbms_output.put_line(j.v || '      '|| i.l);
+    INSERT INTO subscription(contactid , subscriptionid ,languageid,marketcap,productcode ,currencyid ,documenttypeid ,companyid ,sectorid,statusid ,deliverymethodid ,COPIES,EMAILADDRESSFLAG,
+    lastupdateddate, regionid ,periodicalid ,EMAILLINKORATTACHMENT ,keyreports , analystid ,firstfield )
+    select j.v,(subscription_seq.nextval),111,'',i.l,'',-1,'','',2,1,1,1,SYSDATE,-1,'','L',0,'','cmd_product' from dual;
+
+    END LOOP;
+ END LOOP;
+end;
+/ 
+
+select 1 tagtypeid, productid tagid, productname ta
+
+gname from product 
+			union  select 3 tagtypeid, documenttypeid tagid, documenttypename tagname from documenttype 
+			union select 2,1,'Email' from dual 
+			union select 2,2,'Post' from dual 
+			union (select 4 tagtypeid, regionid tagid, regionname || case when isactive != '1' then '[Inactive]' else '' end as tagname from region order by country_ind asc, isactive desc, regionname asc) order by 1,3,2";
+
+
+
